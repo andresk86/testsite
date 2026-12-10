@@ -1,160 +1,1361 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Night Sky Portal</title>
-  <script async src="https://api.glia.com/salemove_integration.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andres Köörna</title>
+  <meta name="description" content="Andres Köörna — Technical troubleshooting, API & telecom integrations, clear documentation, and daily Ubuntu Linux user in Tallinn, Estonia.">
   <style>
-    body {
+    /* Nordic Daylight & Slate-Blue / Terracotta Palette */
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1EFEA;
+      --text: #1E293B;
+      --muted: #526071;
+      --border: #E2DFD7;
+      --slate: #4A6B82;
+      --slate-soft: rgba(74, 107, 130, 0.12);
+      --accent: #D96B43;
+      --accent-hover: #C05832;
+      --accent-soft: rgba(217, 107, 67, 0.12);
+      --dot-color: rgba(74, 107, 130, 0.18);
+      --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.04);
+      --shadow-md: 0 10px 28px rgba(30, 41, 59, 0.07);
+      --nav-bg: rgba(248, 247, 244, 0.88);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0F172A;
+        --surface: #1E293B;
+        --surface-subtle: #162032;
+        --text: #F1F5F9;
+        --muted: #94A3B8;
+        --border: #334155;
+        --slate: #7AA2BE;
+        --slate-soft: rgba(122, 162, 190, 0.14);
+        --accent: #F08A5D;
+        --accent-hover: #F59E78;
+        --accent-soft: rgba(240, 138, 93, 0.15);
+        --dot-color: rgba(148, 163, 184, 0.16);
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+        --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+        --nav-bg: rgba(15, 23, 42, 0.88);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --surface-subtle: #162032;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: #334155;
+      --slate: #7AA2BE;
+      --slate-soft: rgba(122, 162, 190, 0.14);
+      --accent: #F08A5D;
+      --accent-hover: #F59E78;
+      --accent-soft: rgba(240, 138, 93, 0.15);
+      --dot-color: rgba(148, 163, 184, 0.16);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --nav-bg: rgba(15, 23, 42, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: url('https://andresk86.github.io/testsite/16414.jpg') no-repeat center center fixed;
-      background-size: cover;
-      color: #ffffff;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
       scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
     }
 
-    header {
-      text-align: center;
-      padding: 3rem 1rem;
-      background-color: rgba(0, 0, 0, 0.6);
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    header h1 {
-      margin: 0;
-      font-size: 2.5rem;
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
     }
 
-    nav {
+    /* Sticky Top Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
       display: flex;
-      justify-content: center;
-      gap: 2rem;
-      background-color: rgba(27, 38, 59, 0.9);
-      padding: 1rem 0;
-    }
-
-    nav a {
-      color: #90e0ef;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    nav a:hover {
-      text-decoration: underline;
-    }
-
-    .section {
-      max-width: 600px;
-      margin: 3rem auto;
-      padding: 2rem;
-      background-color: rgba(0, 0, 0, 0.6);
-      border-radius: 12px;
-      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
-    }
-
-    .section h2 {
-      margin-top: 0;
-      text-align: center;
-    }
-
-    .login-form {
-      display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
       gap: 1rem;
     }
 
-    .login-form label {
-      font-size: 0.95rem;
-      margin-bottom: 0.25rem;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
     }
 
-    .login-form input {
-      padding: 10px;
-      border: none;
-      border-radius: 6px;
-      font-size: 1rem;
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      color: var(--accent);
     }
 
-    .login-form button {
-      margin-top: 1rem;
-      padding: 12px;
-      background-color: #00b4d8;
-      color: white;
-      font-size: 1rem;
-      font-weight: bold;
-      border: none;
-      border-radius: 6px;
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
       cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .login-form button:hover {
-      background-color: #0077b6;
+    .theme-toggle:hover {
+      border-color: var(--accent);
     }
 
-    footer {
-      text-align: center;
+    /* Hero Section with Network Node Lines */
+    .hero {
+      position: relative;
+      padding: 4rem 0 4.5rem;
+      overflow: hidden;
+    }
+
+    .hero-bg-nodes {
+      position: absolute;
+      top: 0;
+      right: -40px;
+      width: 560px;
+      height: 420px;
+      pointer-events: none;
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--slate);
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 1.15rem;
+    }
+
+    .hero-bio {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 54ch;
+      margin-bottom: 1.85rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.72rem 1.3rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+      box-shadow: 0 4px 14px rgba(217, 107, 67, 0.25);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--slate);
+      transform: translateY(-1px);
+    }
+
+    /* Framed 16:9 Workspace Illustration Card */
+    .illustration-frame {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .illustration-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .illustration-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .illustration-viewport svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .illustration-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.35rem 0.15rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .caption-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: var(--slate);
+      background-color: var(--slate-soft);
+      padding: 0.15rem 0.5rem;
+      border-radius: 5px;
+    }
+
+    /* Section Headers */
+    section {
+      padding: 3.5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-top: 0.4rem;
+      max-width: 60ch;
+    }
+
+    /* 4-Card "What I Do" Grid */
+    .cards-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--slate);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.1rem;
+      background-color: var(--slate-soft);
+      color: var(--slate);
+    }
+
+    .card-icon.accent {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Workflow Section */
+    .workflow-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .workflow-diagram {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .workflow-connectors {
+      position: absolute;
+      top: 28px;
+      left: 12%;
+      width: 76%;
+      height: 20px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .connector-line {
+      stroke: var(--border);
+      stroke-width: 2;
+    }
+
+    .connector-flow {
+      stroke: var(--accent);
+      stroke-width: 2.5;
+      stroke-dasharray: 6 6;
+      animation: flowDash 18s linear infinite;
+    }
+
+    @keyframes flowDash {
+      to {
+        stroke-dashoffset: -180;
+      }
+    }
+
+    .step-btn {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 0.75rem;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--slate);
+      transform: translateY(-2px);
+    }
+
+    .step-btn.active {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
       font-size: 0.9rem;
-      color: #ccc;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--slate);
+      margin-bottom: 0.65rem;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .step-btn.active .step-num {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .step-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .workflow-detail {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+    }
+
+    .workflow-detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .workflow-detail-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .workflow-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .workflow-detail p {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    /* Experience Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background-color: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -2rem;
+      top: 1.85rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--surface);
+      border: 3px solid var(--accent);
+    }
+
+    .timeline-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .company-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .company-name {
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .role-pill {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate);
+      background-color: var(--slate-soft);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .date-range {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .sub-levels {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .timeline-list li {
+      position: relative;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .timeline-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65rem;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    /* Setup, Testing & Side Tinkering 3-Card Bento Grid */
+    .bento-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .bento-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.55rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bento-card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+
+    .bento-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .mini-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text);
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 2.75rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .footer-left p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 0.3rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 2px;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 880px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.25rem;
+      }
+
+      .bento-grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .cards-grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .workflow-diagram {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .workflow-connectors {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .workflow-diagram {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        padding-left: 1.5rem;
+      }
+
+      .timeline-marker {
+        left: -1.5rem;
+      }
     }
   </style>
 </head>
 <body>
+  <!-- Sticky Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand" aria-label="Andres Köörna Home">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="6" r="2.5"></circle>
+            <circle cx="18" cy="18" r="2.5"></circle>
+            <circle cx="18" cy="6" r="2"></circle>
+            <path d="M8.2 7.5L15.8 16.5"></path>
+            <path d="M8.5 6H16"></path>
+          </svg>
+        </span>
+        <span>Andres Köörna</span>
+      </a>
 
-<header>
-  <h1>Welcome to the Night Sky Portal</h1>
-  <p>Explore the universe with secure access</p>
-</header>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#what-i-do">What I Do</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#experience">Experience</a>
+        <a href="#setup">Setup &amp; Background</a>
+      </nav>
 
-<nav>
-  <a href="#login">Login</a>
-  <a href="#about">About</a>
-  <a href="#contact">Contact</a>
-  <a href="javascript:void(0);" id="visualizer-link" style="color: #90e0ef; font-weight: 600;">CoBrowse</a>
-</nav>
-
-<section id="login" class="section">
-  <h2>Login</h2>
-  <form class="login-form">
-    <div>
-      <label for="username">Username</label>
-      <input type="text" id="username" name="username" required />
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <span id="themeText">Theme: Auto</span>
+      </button>
     </div>
-    <div>
-      <label for="password">Password</label>
-      <input type="password" id="password" name="password" required />
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <!-- Decorative Geometric Network Node Lines -->
+      <svg class="hero-bg-nodes" viewBox="0 0 560 420" fill="none" aria-hidden="true">
+        <path d="M120 40 L260 110 L420 75 L510 190 L370 280 L210 240 Z" stroke="#4A6B82" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <path d="M260 110 L370 280" stroke="#D96B43" stroke-width="1.2" stroke-opacity="0.7"/>
+        <circle cx="120" cy="40" r="4" fill="#4A6B82"/>
+        <circle cx="260" cy="110" r="5" fill="#D96B43"/>
+        <circle cx="420" cy="75" r="4" fill="#4A6B82"/>
+        <circle cx="510" cy="190" r="4" fill="#4A6B82"/>
+        <circle cx="370" cy="280" r="5" fill="#D96B43"/>
+        <circle cx="210" cy="240" r="4" fill="#4A6B82"/>
+      </svg>
+
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Column -->
+          <div>
+            <div class="location-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Tallinn, Estonia • Ubuntu Linux</span>
+            </div>
+
+            <h1>Andres Köörna</h1>
+
+            <p class="hero-bio">
+              I have spent the last seven-plus years helping customers set up software, connect APIs and messaging systems, figure out why things break in real environments, and write clear instructions so people do not get stuck.
+            </p>
+
+            <div class="hero-actions">
+              <a href="mailto:andreskoorna@gmail.com" class="btn btn-primary">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>Email Me</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/andres-koorna" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Framed 16:9 Workspace Illustration with Fallback -->
+          <div class="illustration-frame">
+            <div class="illustration-viewport" id="workspaceViewport">
+              <img
+                src="workspace.jpg"
+                alt="Nordic desk setup overlooking pine trees with a Linux terminal laptop, terracotta mug, and connected API diagrams"
+                onerror="renderWorkspaceFallback(this)"
+              >
+            </div>
+            <div class="illustration-caption">
+              <span>Nordic workspace • terminal, logs &amp; plain-text notes</span>
+              <span class="caption-tag">ubuntu@tallinn:~</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What I Do: 4-Card Grid -->
+    <section id="what-i-do">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Day-to-Day Work</span>
+          <h2>What I Do</h2>
+          <p class="section-sub">
+            Most of my work sits between technical systems and the people configuring or using them.
+          </p>
+        </div>
+
+        <div class="cards-grid-4">
+          <!-- Card 1 -->
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="8" height="6" rx="1.5"></rect>
+                <rect x="14" y="15" width="8" height="6" rx="1.5"></rect>
+                <path d="M10 6h4a2 2 0 0 1 2 2v4"></path>
+                <path d="M14 18h-4a2 2 0 0 1-2-2v-4"></path>
+              </svg>
+            </div>
+            <h3>Systems &amp; Integrations</h3>
+            <p>
+              Configuring REST APIs, webhooks, SSO/SAML authentication, and telecom or messaging setups (Twilio, SIP, A2P/10DLC SMS, BYON/BYOC) in real client environments.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card">
+            <div class="card-icon accent" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+                <path d="M8 11h6"></path>
+                <path d="M11 8v6"></path>
+              </svg>
+            </div>
+            <h3>Troubleshooting &amp; Bug Reproduction</h3>
+            <p>
+              Digging into logs and system behavior to isolate edge cases and giving developers clear, reproducible steps when something breaks.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card">
+            <div class="card-icon accent" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+            </div>
+            <h3>Clear Documentation</h3>
+            <p>
+              Updating technical documentation after complex investigations and writing plain-language notes, checklists, and guides for technical writers and users.
+            </p>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+            </div>
+            <h3>Linux &amp; Step-by-Step Verification</h3>
+            <p>
+              Using Ubuntu Linux daily and applying manual software testing habits to verify every instruction against a real environment rather than assuming it works.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Workflow Diagram -->
+    <section id="workflow">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Process</span>
+          <h2>How I Work Through an Issue</h2>
+          <p class="section-sub">
+            Select any step below to see how an investigation moves from a broken setup to updated documentation.
+          </p>
+        </div>
+
+        <div class="workflow-panel">
+          <div class="workflow-diagram" role="tablist" aria-label="Troubleshooting and documentation steps">
+            <!-- Animated SVG Connector Line -->
+            <svg class="workflow-connectors" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="10" x2="600" y2="10" class="connector-line"></line>
+              <line x1="0" y1="10" x2="600" y2="10" class="connector-flow"></line>
+            </svg>
+
+            <button type="button" class="step-btn active" role="tab" aria-selected="true" data-step="0">
+              <span class="step-num">1</span>
+              <span class="step-label">Reproduce &amp; Check Logs</span>
+            </button>
+
+            <button type="button" class="step-btn" role="tab" aria-selected="false" data-step="1">
+              <span class="step-num">2</span>
+              <span class="step-label">Isolate Root Cause</span>
+            </button>
+
+            <button type="button" class="step-btn" role="tab" aria-selected="false" data-step="2">
+              <span class="step-num">3</span>
+              <span class="step-label">Fix with Developers</span>
+            </button>
+
+            <button type="button" class="step-btn" role="tab" aria-selected="false" data-step="3">
+              <span class="step-num">4</span>
+              <span class="step-label">Update Docs &amp; Checklists</span>
+            </button>
+          </div>
+
+          <div class="workflow-detail" id="workflowDetail" role="tabpanel">
+            <div class="workflow-detail-header">
+              <span class="workflow-detail-title" id="detailTitle">1. Reproduce &amp; Check Logs</span>
+              <span class="workflow-tag" id="detailTag">Example: SIP &amp; A2P/10DLC Launch Blockers</span>
+            </div>
+            <p id="detailBody">
+              When a client's telecom or messaging rollout stalls, I first recreate the exact configuration and inspect call logs, webhook payloads, and carrier error codes so we are looking at real behavior rather than guesswork.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Career History</span>
+          <h2>Experience</h2>
+        </div>
+
+        <div class="timeline">
+          <!-- Glia -->
+          <article class="timeline-item">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-top">
+              <div class="company-row">
+                <span class="company-name">Glia</span>
+                <span class="role-pill">Client Engineer</span>
+                <span class="date-range">Tallinn, Estonia</span>
+              </div>
+              <span class="date-range">Feb 2022 – Nov 2026</span>
+            </div>
+            <div class="sub-levels">
+              Level 2: Jul 2024 – Nov 2026 &nbsp;|&nbsp; Level 1: Feb 2022 – Jun 2024
+            </div>
+            <ul class="timeline-list">
+              <li>Main technical contact for enterprise clients, helping configure the platform, monitor system health, and troubleshoot daily issues.</li>
+              <li>Assisted with technical rollouts for new clients, setting up integrations and messaging systems (Twilio, SIP, A2P/10DLC SMS, BYON/BYOC) and removing launch blockers.</li>
+              <li>Investigated and resolved technical issues involving third-party integrations, queue logic, and authentication setups.</li>
+              <li>Updated documentation after complex investigations or gave technical writers clear explanations of what needed to be changed or added, while passing client feedback to Product and Engineering.</li>
+            </ul>
+          </article>
+
+          <!-- Pipedrive -->
+          <article class="timeline-item">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-top">
+              <div class="company-row">
+                <span class="company-name">Pipedrive</span>
+                <span class="role-pill">Customer Solutions Expert</span>
+                <span class="date-range">Tallinn, Estonia</span>
+              </div>
+              <span class="date-range">Dec 2019 – Jan 2022</span>
+            </div>
+            <ul class="timeline-list">
+              <li>Guided customers on setting up automated workflows and connecting third-party tools into the Pipedrive system.</li>
+              <li>Investigated and resolved technical questions around platform tools, REST APIs, webhooks, and data sync issues.</li>
+            </ul>
+          </article>
+
+          <!-- TransferWise / Wise -->
+          <article class="timeline-item">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-top">
+              <div class="company-row">
+                <span class="company-name">TransferWise (Wise)</span>
+                <span class="role-pill">Customer Support Specialist</span>
+                <span class="date-range">Tallinn, Estonia</span>
+              </div>
+              <span class="date-range">Aug 2015 – Jul 2017</span>
+            </div>
+            <ul class="timeline-list">
+              <li>Resolved payment, verification, and platform questions across chat, email, and phone.</li>
+              <li>Worked closely with AML, KYC, and Fraud teams to acquire additional information or confirm transfer details.</li>
+              <li>Participated and assisted in launching the high-value transfers workflow to ensure all required verification details were collected upfront for 1M+ transfers.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Setup, Testing & Side Tinkering: 3-Card Bento Grid -->
+    <section id="setup">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Environment &amp; Background</span>
+          <h2>Setup, Testing &amp; Side Tinkering</h2>
+        </div>
+
+        <div class="bento-grid-3">
+          <!-- Card 1 -->
+          <article class="bento-card">
+            <div>
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                  <path d="M8 21h8"></path>
+                  <path d="M12 18v3"></path>
+                </svg>
+              </div>
+              <h3>Daily Linux Environment</h3>
+              <p>
+                Running Ubuntu daily (and previously Pop!_OS and Linux Mint), working in the terminal, checking systemd logs, and troubleshooting local networks and hardware.
+              </p>
+            </div>
+            <div class="tag-row">
+              <span class="mini-tag">Ubuntu</span>
+              <span class="mini-tag">systemd</span>
+              <span class="mini-tag">CLI &amp; Networking</span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="bento-card">
+            <div>
+              <div class="card-icon accent" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+              </div>
+              <h3>Software Testing Certification</h3>
+              <p>
+                Completed at Software Development Academy (2020) — a manual testing background focused on checking every step rather than assuming it works as written.
+              </p>
+            </div>
+            <div class="tag-row">
+              <span class="mini-tag">Manual Testing</span>
+              <span class="mini-tag">Bug Reports</span>
+              <span class="mini-tag">2020</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="bento-card">
+            <div>
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <h3>Small Practical Tools &amp; Languages</h3>
+              <p>
+                Building small tools for everyday use, such as a Wear OS and Android companion app to sync workout timers. Native Estonian speaker and bilingual in English.
+              </p>
+            </div>
+            <div class="tag-row">
+              <span class="mini-tag">Estonian (Native)</span>
+              <span class="mini-tag">English (Bilingual)</span>
+              <span class="mini-tag">Wear OS / Android</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <strong>Andres Köörna</strong>
+          <p>Built as a single static HTML file for GitHub Pages.</p>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:andreskoorna@gmail.com">andreskoorna@gmail.com</a>
+          <a href="https://www.linkedin.com/in/andres-koorna" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
     </div>
-    <button type="submit">Log In</button>
-  </form>
-</section>
+  </footer>
 
-<section id="about" class="section">
-  <h2>About This Portal</h2>
-  <p>This is a themed login experience inspired by the night sky. It includes secure login features, intuitive navigation, and real-time assistance through integrated Glia support.</p>
-</section>
-
-<section id="contact" class="section">
-  <h2>Contact Us</h2>
-  <p>If you need help, you can use the embedded chat (bottom corner) or email support@nightsky.com. We're always here for you.</p>
-</section>
-
-<footer>
-  &copy; 2025 Night Sky Portal. All rights reserved.
-</footer>
-
-<script>
-  function showVisitorCode() {
-    if (!document.querySelector('sm-visitor-code')) {
-      const code = document.createElement('sm-visitor-code');
-      document.body.appendChild(code);
+  <script>
+    // Fallback multi-layered Nordic workspace SVG illustration when workspace.jpg is not yet added
+    function renderWorkspaceFallback(imgEl) {
+      var container = imgEl.parentElement;
+      if (!container) return;
+      container.innerHTML = [
+        '<svg viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nordic desk setup overlooking pine trees with a Linux terminal laptop, terracotta mug, and connected API diagrams">',
+        '  <defs>',
+        '    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">',
+        '      <stop offset="0%" stop-color="#DCE6EE"/>',
+        '      <stop offset="100%" stop-color="#F4F1EA"/>',
+        '    </linearGradient>',
+        '    <linearGradient id="deskGrad" x1="0" y1="0" x2="1" y2="0">',
+        '      <stop offset="0%" stop-color="#DFC7A7"/>',
+        '      <stop offset="100%" stop-color="#CFAF87"/>',
+        '    </linearGradient>',
+        '  </defs>',
+        '  <!-- Wall & Nordic Window -->',
+        '  <rect width="800" height="450" fill="#ECE9E1"/>',
+        '  <rect x="48" y="28" width="440" height="270" rx="10" fill="url(#skyGrad)" stroke="#CBD5E1" stroke-width="4"/>',
+        '  <!-- Distant Pine Silhouette -->',
+        '  <polygon points="85,296 112,175 139,296" fill="#7D96A6" opacity="0.65"/>',
+        '  <polygon points="125,296 158,150 191,296" fill="#5D7B8E" opacity="0.75"/>',
+        '  <polygon points="175,296 205,185 235,296" fill="#7D96A6" opacity="0.65"/>',
+        '  <polygon points="340,296 372,160 404,296" fill="#5D7B8E" opacity="0.7"/>',
+        '  <polygon points="388,296 422,140 456,296" fill="#4A6B82" opacity="0.8"/>',
+        '  <!-- Window Mullion -->',
+        '  <line x1="268" y1="28" x2="268" y2="298" stroke="#CBD5E1" stroke-width="5"/>',
+        '  <!-- Floating Connected API / Workflow Diagram Card on Right -->',
+        '  <rect x="518" y="42" width="236" height="175" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>',
+        '  <text x="536" y="68" fill="#4A6B82" font-family="monospace" font-size="11" font-weight="bold">WEBHOOK / API TRACE</text>',
+        '  <line x1="536" y1="78" x2="736" y2="78" stroke="#E2E8F0" stroke-width="1.5"/>',
+        '  <!-- Connected Nodes inside Diagram -->',
+        '  <rect x="538" y="96" width="64" height="30" rx="6" fill="#EDF2F7" stroke="#4A6B82" stroke-width="1.5"/>',
+        '  <text x="551" y="115" fill="#1E293B" font-family="monospace" font-size="10">CLIENT</text>',
+        '  <rect x="668" y="96" width="66" height="30" rx="6" fill="#FDECE6" stroke="#D96B43" stroke-width="1.5"/>',
+        '  <text x="681" y="115" fill="#1E293B" font-family="monospace" font-size="10">SIP/API</text>',
+        '  <path d="M602 111 H668" stroke="#D96B43" stroke-width="2" stroke-dasharray="4 3"/>',
+        '  <circle cx="635" cy="111" r="4" fill="#D96B43"/>',
+        '  <rect x="595" y="156" width="92" height="32" rx="6" fill="#EDF2F7" stroke="#4A6B82" stroke-width="1.5"/>',
+        '  <text x="612" y="176" fill="#1E293B" font-family="monospace" font-size="10">DOCS.MD</text>',
+        '  <path d="M635 115 V156" stroke="#4A6B82" stroke-width="1.8"/>',
+        '  <!-- Wooden Desk Surface -->',
+        '  <rect x="0" y="318" width="800" height="132" fill="url(#deskGrad)"/>',
+        '  <line x1="0" y1="318" x2="800" y2="318" stroke="#B89468" stroke-width="3"/>',
+        '  <!-- Laptop Base & Screen with Linux Terminal -->',
+        '  <rect x="175" y="168" width="310" height="190" rx="10" fill="#1E293B" stroke="#334155" stroke-width="3"/>',
+        '  <rect x="189" y="182" width="282" height="162" rx="5" fill="#0F172A"/>',
+        '  <!-- Terminal Header Bar -->',
+        '  <rect x="189" y="182" width="282" height="18" rx="4" fill="#1E293B"/>',
+        '  <circle cx="201" cy="191" r="3.5" fill="#D96B43"/>',
+        '  <circle cx="212" cy="191" r="3.5" fill="#EAB308"/>',
+        '  <circle cx="223" cy="191" r="3.5" fill="#4A6B82"/>',
+        '  <!-- Terminal Lines -->',
+        '  <text x="202" y="218" fill="#7AA2BE" font-family="monospace" font-size="11">$ journalctl -u sip-bridge -n 20</text>',
+        '  <text x="202" y="238" fill="#94A3B8" font-family="monospace" font-size="10">[OK] TLS handshake verified</text>',
+        '  <text x="202" y="256" fill="#F08A5D" font-family="monospace" font-size="10">[WARN] Webhook retry 200ms</text>',
+        '  <text x="202" y="276" fill="#94A3B8" font-family="monospace" font-size="10">$ vim docs/setup-checklist.md</text>',
+        '  <rect x="202" y="288" width="8" height="13" fill="#D96B43"/>',
+        '  <!-- Laptop Hinge & Deck -->',
+        '  <path d="M145 358 H515 L532 374 H128 Z" fill="#94A3B8"/>',
+        '  <rect x="128" y="374" width="404" height="7" rx="3" fill="#64748B"/>',
+        '  <!-- Terracotta Coffee Mug -->',
+        '  <rect x="572" y="294" width="52" height="62" rx="8" fill="#D96B43"/>',
+        '  <path d="M624 306 H636 A10 10 0 0 1 646 316 V332 A10 10 0 0 1 636 342 H624" stroke="#D96B43" stroke-width="6" fill="none"/>',
+        '  <path d="M588 282 Q584 270 590 260" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" fill="none"/>',
+        '  <path d="M604 282 Q600 268 606 258" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" fill="none"/>',
+        '  <!-- Plain-Text Notebook & Pen -->',
+        '  <rect x="668" y="330" width="96" height="58" rx="5" fill="#F8F7F4" stroke="#CBD5E1" stroke-width="2"/>',
+        '  <line x1="680" y1="346" x2="748" y2="346" stroke="#94A3B8" stroke-width="1.5"/>',
+        '  <line x1="680" y1="358" x2="736" y2="358" stroke="#94A3B8" stroke-width="1.5"/>',
+        '  <line x1="680" y1="370" x2="744" y2="370" stroke="#D96B43" stroke-width="1.5"/>',
+        '</svg>'
+      ].join("");
     }
-  }
 
-  document
-    .getElementById('visualizer-link')
-    .addEventListener('click', showVisitorCode);
-</script>
+    // Interactive 4-Step Workflow Switcher
+    (function () {
+      var steps = [
+        {
+          title: "1. Reproduce & Check Logs",
+          tag: "Example: SIP & A2P/10DLC Launch Blockers",
+          body: "When a client's telecom or messaging rollout stalls, I first recreate the exact configuration and inspect call logs, webhook payloads, and carrier error codes so we are looking at real behavior rather than guesswork."
+        },
+        {
+          title: "2. Isolate Root Cause",
+          tag: "Example: Webhook & API Data Sync Mismatches",
+          body: "By comparing expected API behavior against actual payloads, queue logic, or SAML/SSO assertions, I narrow down whether the issue is a missing configuration field, a third-party quirk, or a bug in the product."
+        },
+        {
+          title: "3. Fix with Developers",
+          tag: "Example: Structured Bug Reproductions",
+          body: "When something requires a code change, I hand developers a concise summary with exact reproduction steps, environment details, and log snippets so they do not waste time hunting for context."
+        },
+        {
+          title: "4. Update Docs & Checklists",
+          tag: "Example: 1M+ Transfer & Onboarding Checklists",
+          body: "Once the issue is resolved, I update existing documentation or give technical writers clear notes on what needs to change—turning complicated setup rules into step-by-step checklists so future clients and teams avoid the same blocker."
+        }
+      ];
 
+      var buttons = document.querySelectorAll(".step-btn");
+      var detailTitle = document.getElementById("detailTitle");
+      var detailTag = document.getElementById("detailTag");
+      var detailBody = document.getElementById("detailBody");
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = parseInt(btn.getAttribute("data-step"), 10);
+          var data = steps[idx];
+          if (!data) return;
+
+          buttons.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          detailTitle.textContent = data.title;
+          detailTag.textContent = data.tag;
+          detailBody.textContent = data.body;
+        });
+      });
+    })();
+
+    // Light / Dark Mode Toggle with localStorage Persistence
+    (function () {
+      var root = document.documentElement;
+      var toggleBtn = document.getElementById("themeToggle");
+      var themeText = document.getElementById("themeText");
+      var modes = ["auto", "light", "dark"];
+      var labels = {
+        auto: "Theme: Auto",
+        light: "Theme: Light",
+        dark: "Theme: Dark"
+      };
+
+      function applyTheme(mode) {
+        if (mode === "auto") {
+          root.removeAttribute("data-theme");
+        } else {
+          root.setAttribute("data-theme", mode);
+        }
+        themeText.textContent = labels[mode];
+      }
+
+      var currentMode = "auto";
+      try {
+        var stored = localStorage.getItem("ak-theme-mode");
+        if (stored && modes.indexOf(stored) !== -1) {
+          currentMode = stored;
+        }
+      } catch (e) {}
+
+      applyTheme(currentMode);
+
+      toggleBtn.addEventListener("click", function () {
+        currentMode = modes[(modes.indexOf(currentMode) + 1) % modes.length];
+        applyTheme(currentMode);
+        try {
+          localStorage.setItem("ak-theme-mode", currentMode);
+        } catch (e) {}
+      });
+    })();
+  </script>
 </body>
 </html>
